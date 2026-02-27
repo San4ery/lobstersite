@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LOBSTER // GAME COMPANY</title>
+  <style>
+    :root {
+      --bg: #050705;
+      --panel: #0a0f0a;
+      --line: #153015;
+      --text: #8dff8d;
+      --text-soft: #64c764;
+      --warning: #ffe16d;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "JetBrains Mono", "Consolas", "Courier New", monospace;
+      color: var(--text);
+      background:
+        repeating-linear-gradient(
+          to bottom,
+          rgba(255, 255, 255, 0.015),
+          rgba(255, 255, 255, 0.015) 1px,
+          transparent 2px,
+          transparent 4px
+        ),
+        radial-gradient(circle at 20% 10%, #0a180a 0%, var(--bg) 70%);
+      padding: 24px;
+      display: grid;
+      place-items: center;
+    }
+
+    .terminal {
+      width: min(980px, 100%);
+      border: 1px solid var(--line);
+      background: linear-gradient(to bottom, #0b100b, var(--panel));
+      box-shadow: 0 0 0 1px #0f260f inset, 0 0 32px rgba(34, 180, 34, 0.2);
+    }
+
+    .terminal__bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--line);
+      color: var(--text-soft);
+      font-size: 14px;
+    }
+
+    .lights {
+      display: flex;
+      gap: 8px;
+    }
+
+    .lights span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 1px solid #0f3b0f;
+      background: #123712;
+    }
+
+    .terminal__screen {
+      padding: 20px;
+      line-height: 1.55;
+      font-size: clamp(14px, 1.8vw, 18px);
+    }
+
+    .line { margin: 0 0 8px; }
+
+    .prompt::before {
+      content: "C:\\lobster> ";
+      color: var(--text-soft);
+    }
+
+    h1 {
+      margin: 10px 0 14px;
+      font-size: clamp(28px, 5vw, 56px);
+      letter-spacing: 0.06em;
+      text-shadow: 0 0 12px rgba(125, 255, 125, 0.45);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      padding: 12px;
+      background: rgba(13, 20, 13, 0.8);
+    }
+
+    .card strong {
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .status {
+      margin-top: 18px;
+      color: var(--warning);
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 0.6em;
+      animation: blink 1s steps(1, end) infinite;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <main class="terminal" aria-label="Сайт компании Lobster в стиле командной строки">
+    <div class="terminal__bar">
+      <span>lobster_shell v2.6.1</span>
+      <div class="lights" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+
+    <section class="terminal__screen">
+      <p class="line prompt">boot --company-profile</p>
+      <h1>LOBSTER<span style="color:#64c764;">.GAMES</span></h1>
+      <p class="line">Мы игровая компания, создающая динамичные миры, тактические шутеры и кооперативные приключения.</p>
+      <p class="line prompt">list --projects</p>
+
+      <div class="grid">
+        <article class="card">
+          <strong>[01] Neon Reef</strong>
+          PvP-экшен в неоновых глубинах будущего.
+        </article>
+        <article class="card">
+          <strong>[02] Iron Tide</strong>
+          Кооп-рейды 4х игроков в разрушенных мегаполисах.
+        </article>
+        <article class="card">
+          <strong>[03] Shell Protocol</strong>
+          Тактическая sci-fi стратегия с живой экономикой.
+        </article>
+      </div>
+
+      <p class="line prompt">open --careers</p>
+      <p class="line">Ищем: gameplay programmer / level designer / VFX artist</p>
+      <p class="line prompt">connect --contact dev@lobster.games</p>
+      <p class="status">STATUS: ONLINE<span class="cursor">█</span></p>
+    </section>
+  </main>
+</body>
+</html>
